@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      margin: 0;
+      padding: 15px;
+      background-color: #1e1e1e;
+      color: #ffffff;
+      font-family: 'Courier New', Courier, monospace;
+      text-align: center;
+      width: 320px;
+    }
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+    canvas {
+      background-color: #000000;
+      border: 2px solid #4caf50;
+      display: block;
+      margin: 0 auto;
+    }
+    .info {
+      margin-top: 10px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+    button {
+      margin-top: 10px;
+      padding: 6px 12px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h2>SNAKE</h2>
+  <canvas id="gameCanvas" width="300" height="300"></canvas>
+  <div class="info">
+    <span id="score">Score: 0</span>
+    <span>Use Arrow Keys</span>
+  </div>
+  <button id="restartBtn" style="display: none;">Play Again</button>
+
+  <script src="game.js"></script>
+</body>
+</html>
