@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>snake</title>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: #121212;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    h1 {
+      font-size: 4rem;
+      margin: 0 0 24px 0;
+      letter-spacing: -1px;
+    }
+    button {
+      padding: 14px 28px;
+      background-color: #4caf50;
+      color: #ffffff;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    button:hover {
+      background-color: #43a047;
+    }
+  </style>
+</head>
+<body>
+  <h1>snake</h1>
+  <button id="downloadBtn">Download Extension (.zip)</button>
+
+  <script>
+    document.getElementById("downloadBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("downloadBtn");
+      btn.innerText = "Zipping...";
+
+      const zip = new JSZip();
+      const files = ["manifest.json", "popup.html", "game.js"];
+
+      for (const file of files) {
+        const response = await fetch(file);
+        const text = await response.text();
+        zip.file(file, text);
+      }
+
+      const blob = await zip.generateAsync({ type: "blob" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "snake-extension.zip";
+      link.click();
+
+      btn.innerText = "Download Extension (.zip)";
+    });
+  </script>
+</body>
+</html>
